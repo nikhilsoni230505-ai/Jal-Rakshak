@@ -232,23 +232,26 @@ python -m app.seed --reset
 ```bash
 cd frontend
 npm install
+npm run build
 ```
 
 ---
 
 ## 10. Running the Application
 
-Start the **Backend** (from `backend/`):
+Start the application (from `backend/`):
 ```bash
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --port 8000
 ```
-Interactive Swagger API Docs will be available at: `http://localhost:8000/docs`
+The frontend, API, and SQLite database are available from the same origin:
+- Web app: `http://localhost:8000`
+- Interactive Swagger API Docs: `http://localhost:8000/docs`
 
-Start the **Frontend** (from `frontend/`):
+For frontend-only development with Vite, start the backend above and run (from `frontend/`):
 ```bash
 npm run dev
 ```
-Open the web app at: `http://localhost:5173`
+Open `http://localhost:5173`; Vite proxies `/api` requests to the backend on port 8000.
 
 ---
 
